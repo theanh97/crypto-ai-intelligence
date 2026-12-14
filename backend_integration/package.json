@@ -1,0 +1,13 @@
+{
+  "name": "crypto-ai-backend-integration",
+  "version": "0.1.0",
+  "description": "Resilient Node.js HTTP client and Express routes for Crypto AI Intelligence API",
+  "type": "module",
+  "main": "aiClient.js",
+  "scripts": {
+    "test": "node --test test/aiClient.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

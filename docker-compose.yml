@@ -1,0 +1,64 @@
+services:
+  postgres:
+    image: timescale/timescaledb:latest-pg16
+    container_name: crypto-ai-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-crypto_ai}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-crypto_ai_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-crypto_intelligence}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init_db.sql:/docker-entrypoint-initdb.d/init_db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-crypto_ai} -d ${POSTGRES_DB:-crypto_intelligence}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: crypto-ai-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  inference_api:
+    build:
+      context: .
+      dockerfile: inference_api/Dockerfile
+    container_name: crypto-ai-inference
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      POSTGRES_DSN: postgresql+psycopg://${POSTGRES_USER:-crypto_ai}:${POSTGRES_PASSWORD:-crypto_ai_secret}@postgres:5432/${POSTGRES_DB:-crypto_intelligence}
+      REDIS_URL: redis://redis:6379/0
+      MODEL_DIR: /app/artifacts
+      ANOMALY_MODEL_FILENAME: ${ANOMALY_MODEL_FILENAME:-isolation_forest_v1.0.onnx}
+      CLASSIFIER_MODEL_FILENAME: ${CLASSIFIER_MODEL_FILENAME:-predictive_classifier_v1.0.onnx}
+      METADATA_FILENAME: ${METADATA_FILENAME:-metadata.json}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+  redis_data:

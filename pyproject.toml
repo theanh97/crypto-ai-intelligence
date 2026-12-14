@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crypto-ai-intelligence"
+version = "0.1.0"
+description = "AI-Powered Crypto Market & On-Chain Intelligence Platform"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.2.0",
+    "numpy>=1.26.0",
+    "pandas>=2.2.0",
+    "scikit-learn>=1.5.0",
+    "skl2onnx>=1.17.0",
+    "onnxruntime>=1.18.0",
+    "fastapi>=0.111.0",
+    "uvicorn[standard]>=0.30.0",
+    "redis>=5.0.0",
+    "sqlalchemy>=2.0.30",
+    "psycopg[binary]>=3.1.19",
+    "httpx>=0.27.0",
+    "web3>=6.18.0",
+    "ccxt>=4.3.0",
+    "shap>=0.45.0",
+]
+
+[project.optional-dependencies]
+gbm = [
+    "lightgbm>=4.3.0",
+    "onnxmltools>=1.12.0",
+]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.7",
+    "ruff>=0.4.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["data_pipeline*", "ml_core*", "inference_api*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+pythonpath = ["."]

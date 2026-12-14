@@ -1,0 +1,107 @@
+{
+  "trained_at": "2026-12-13T10:32:47.488050+00:00",
+  "anomaly_model": "isolation_forest_v1.0.onnx",
+  "classifier_model": "predictive_classifier_v1.0.onnx",
+  "wallet_feature_order": [
+    "tx_count_1h",
+    "tx_count_24h",
+    "tx_count_7d",
+    "tx_value_usd",
+    "tx_value_mean_30d",
+    "tx_value_max_30d",
+    "tx_value_zscore_30d",
+    "new_contract_interaction_ratio",
+    "holding_period_avg_days",
+    "cex_inflow_ratio_24h",
+    "cex_outflow_ratio_24h",
+    "dormant_days",
+    "gas_price_ratio_network_avg",
+    "internal_tx_complexity",
+    "dex_slippage_bps"
+  ],
+  "signal_labels": [
+    "NORMAL",
+    "ACCUMULATION",
+    "POTENTIAL_SELL_PRESSURE",
+    "LIQUIDITY_RISK"
+  ],
+  "training_samples": 2400,
+  "anomaly_rate_train": 0.1533,
+  "feature_stats": {
+    "tx_count_1h": {
+      "mean": 0.49125,
+      "std": 0.714672,
+      "median": 0.0
+    },
+    "tx_count_24h": {
+      "mean": 11.130417,
+      "std": 32.576002,
+      "median": 4.0
+    },
+    "tx_count_7d": {
+      "mean": 20.077917,
+      "std": 4.452547,
+      "median": 20.0
+    },
+    "tx_value_usd": {
+      "mean": 107474.438682,
+      "std": 276728.288761,
+      "median": 2612.109253
+    },
+    "tx_value_mean_30d": {
+      "mean": 2579.217064,
+      "std": 2421.830656,
+      "median": 1864.988281
+    },
+    "tx_value_max_30d": {
+      "mean": 5799.425775,
+      "std": 5634.380882,
+      "median": 4044.640869
+    },
+    "tx_value_zscore_30d": {
+      "mean": 1.090395,
+      "std": 2.199305,
+      "median": 0.359337
+    },
+    "new_contract_interaction_ratio": {
+      "mean": 0.162666,
+      "std": 0.165699,
+      "median": 0.137674
+    },
+    "holding_period_avg_days": {
+      "mean": 23.476551,
+      "std": 12.500796,
+      "median": 23.529713
+    },
+    "cex_inflow_ratio_24h": {
+      "mean": 0.21497,
+      "std": 0.24148,
+      "median": 0.152936
+    },
+    "cex_outflow_ratio_24h": {
+      "mean": 0.201108,
+      "std": 0.216569,
+      "median": 0.15313
+    },
+    "dormant_days": {
+      "mean": 38.924042,
+      "std": 100.132769,
+      "median": 7.949373
+    },
+    "gas_price_ratio_network_avg": {
+      "mean": 1.212081,
+      "std": 0.71531,
+      "median": 1.015344
+    },
+    "internal_tx_complexity": {
+      "mean": 3.151667,
+      "std": 3.24235,
+      "median": 3.0
+    },
+    "dex_slippage_bps": {
+      "mean": 50.63212,
+      "std": 129.923269,
+      "median": 23.503788
+    }
+  }
+}
